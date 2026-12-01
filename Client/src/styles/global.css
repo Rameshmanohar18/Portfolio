@@ -55,26 +55,28 @@
    ========================================================================== */
 @layer tokens {
 
-  /* ── Dark theme (default) ── */
+  /* ── Dark theme (default — obsidian-emerald glass) ── */
   :root {
     /* Colour palette */
-    --color-bg:           #060610;
-    --color-surface:      #0c0c18;
-    --color-card:         #10101e;
-    --color-card-hover:   #161628;
-    --color-border:       rgba(255, 255, 255, 0.06);
-    --color-border-hover: rgba(0, 229, 160, 0.4);
+    --color-bg:           #04090b;
+    --color-surface:      #071115;
+    --color-card:         rgba(11, 23, 28, 0.82);
+    --color-card-hover:   rgba(16, 33, 39, 0.95);
+    --color-border:       rgba(0, 229, 160, 0.14);
+    --color-border-hover: rgba(0, 229, 160, 0.48);
 
     --color-accent:   #00e5a0;
-    --color-accent2:  #7c5cfc;
-    --color-accent3:  #f472b6;
+    --color-accent2:  #22d3ee;
+    --color-accent3:  #34d399;
     --color-blue:     #38bdf8;
 
-    --color-text:        #eaeaf4;
-    --color-muted:       #64648a;
-    --color-subtle:      #9090b8;
-    --color-body:        #a0a0c0;
-    --color-body-soft:   #8080a8;
+    --color-text:        #eef7f5;
+    --color-muted:       #769492;
+    --color-subtle:      #9ab6b4;
+    --color-body:        #b4cbc8;
+    --color-body-soft:   #86a3a0;
+
+    --sidebar-w: 224px;
 
     /* Semantic aliases — use these in components */
     --bg:           var(--color-bg);
@@ -94,9 +96,9 @@
     --body-text-soft: var(--color-body-soft);
 
     /* Glow colours */
-    --glow-green:  rgba(0, 229, 160, 0.18);
-    --glow-purple: rgba(124, 92, 252, 0.15);
-    --glow-blue:   rgba(56, 189, 248, 0.15);
+    --glow-green:  rgba(0, 229, 160, 0.22);
+    --glow-purple: rgba(34, 211, 238, 0.16);
+    --glow-blue:   rgba(56, 189, 248, 0.16);
 
     /* ── Typography scale (fluid) ── */
     --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
@@ -186,27 +188,27 @@
 
   /* ── Light theme ── */
   [data-theme="light"] {
-    --color-bg:           #f4f4fb;
-    --color-surface:      #eaeaf4;
-    --color-card:         #ffffff;
-    --color-card-hover:   #f0f0fa;
-    --color-border:       rgba(0, 0, 0, 0.09);
-    --color-border-hover: rgba(0, 168, 112, 0.4);
+    --color-bg:           #f2f7f6;
+    --color-surface:      #e6f0ee;
+    --color-card:         rgba(255, 255, 255, 0.92);
+    --color-card-hover:   #ffffff;
+    --color-border:       rgba(0, 122, 82, 0.14);
+    --color-border-hover: rgba(0, 148, 100, 0.45);
 
-    --color-accent:   #007a52;
-    --color-accent2:  #5530cc;
-    --color-accent3:  #c0397a;
+    --color-accent:   #008a5c;
+    --color-accent2:  #0284c7;
+    --color-accent3:  #059669;
     --color-blue:     #0284c7;
 
-    --color-text:      #0f0f1a;
-    --color-muted:     #5a5a80;
-    --color-subtle:    #444466;
-    --color-body:      #2a2a40;
-    --color-body-soft: #4a4a68;
+    --color-text:      #0b1a18;
+    --color-muted:     #54706c;
+    --color-subtle:    #3f5a56;
+    --color-body:      #253d3a;
+    --color-body-soft: #4c6864;
 
-    --glow-green:  rgba(0, 122, 82, 0.10);
-    --glow-purple: rgba(85, 48, 204, 0.08);
-    --glow-blue:   rgba(2, 132, 199, 0.08);
+    --glow-green:  rgba(0, 138, 92, 0.12);
+    --glow-purple: rgba(2, 132, 199, 0.10);
+    --glow-blue:   rgba(2, 132, 199, 0.10);
 
     --shadow-xs:  0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.08);
     --shadow-sm:  0 4px 12px rgba(0,0,0,0.12),0 2px 4px rgba(0,0,0,0.08);
@@ -246,6 +248,33 @@
   #root {
     min-width: 0;
     overflow-x: clip;
+  }
+
+  .app-shell {
+    min-height: 100vh;
+    position: relative;
+    background:
+      radial-gradient(900px circle at 22% 8%, rgba(0, 229, 160, 0.08), transparent 60%),
+      radial-gradient(800px circle at 88% 35%, rgba(56, 189, 248, 0.06), transparent 60%),
+      radial-gradient(750px circle at 40% 78%, rgba(0, 229, 160, 0.05), transparent 60%);
+  }
+
+  [data-theme="light"] .app-shell {
+    background:
+      radial-gradient(900px circle at 22% 8%, rgba(0, 138, 92, 0.07), transparent 60%),
+      radial-gradient(800px circle at 88% 35%, rgba(2, 132, 199, 0.05), transparent 60%);
+  }
+
+  .app-main-wrap {
+    margin-left: var(--sidebar-w);
+    min-width: 0;
+    position: relative;
+  }
+
+  @media (max-width: 1024px) {
+    .app-main-wrap {
+      margin-left: 0;
+    }
   }
 
   a {
@@ -289,7 +318,7 @@
   }
 
   section {
-    padding-block: var(--space-24);
+    padding-block: var(--space-16);
   }
 
   /* ── Scroll progress bar ── */
@@ -377,17 +406,17 @@
     font-family: var(--font-display);
     font-weight: 800;
     font-size: var(--text-3xl);
-    letter-spacing: -1.5px;
-    margin-block-end: var(--space-12);
-    line-height: 1.02;
-    background: linear-gradient(140deg, #fff 30%, rgba(255, 255, 255, 0.5));
+    letter-spacing: -1.2px;
+    margin-block-end: var(--space-10);
+    line-height: 1.04;
+    background: linear-gradient(135deg, #eef7f5 30%, rgba(0, 229, 160, 0.78));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   [data-theme="light"] .section-title {
-    background: linear-gradient(140deg, #0f0f1a 30%, #3a3a60);
+    background: linear-gradient(135deg, #0b1a18 30%, #008a5c);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -657,9 +686,9 @@
 .page-loader__bar {
   height: 100%;
   border-radius: 100px;
-  background: linear-gradient(90deg, #00e5a0, #7c5cfc, #38bdf8);
+  background: linear-gradient(90deg, #00e5a0, #22d3ee, #38bdf8);
   background-size: 200% 100%;
-  animation: loader-bar 2s ease-in-out forwards, loader-shimmer 1.2s linear infinite;
+  animation: loader-bar 0.9s ease-in-out forwards, loader-shimmer 1.1s linear infinite;
 }
 
 @keyframes loader-bar {

@@ -1,6 +1,6 @@
 /* ===== CONTACT SECTION ===== */
 .contact-section {
-  background: var(--surface);
+  background: transparent;
   position: relative;
   overflow: hidden;
   contain: layout style;

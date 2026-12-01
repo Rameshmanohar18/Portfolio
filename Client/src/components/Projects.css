@@ -1,6 +1,6 @@
 /* ===== PROJECTS SECTION ===== */
 .projects-section {
-  background: var(--bg);
+  background: transparent;
   position: relative;
   overflow: hidden;
   contain: layout style;

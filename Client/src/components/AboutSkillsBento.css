@@ -1,0 +1,249 @@
+.bento-section {
+  padding-block: 1.4rem 3rem;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 1.35rem;
+}
+
+.bento-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 1.5rem 1.65rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.bento-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-lg), 0 0 28px rgba(0, 229, 160, 0.1);
+}
+
+.bento-card--about {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bento-card__body {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.bento-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.bento-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.bento-card__top .bento-card__header {
+  margin-bottom: 0;
+}
+
+.bento-card__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: rgba(0, 229, 160, 0.14);
+  border: 1px solid rgba(0, 229, 160, 0.32);
+  flex-shrink: 0;
+}
+
+.bento-card__icon--rocket {
+  color: var(--blue);
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.bento-card__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bento-card__text {
+  font-size: 0.86rem;
+  line-height: 1.68;
+  color: var(--body-text);
+  margin-bottom: 1.2rem;
+}
+
+.bento-card__text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.bento-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.56rem 1.1rem;
+  border-radius: 9999px;
+  background: rgba(0, 229, 160, 0.08);
+  border: 1px solid rgba(0, 229, 160, 0.38);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.bento-card__btn:hover {
+  background: rgba(0, 229, 160, 0.16);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.bento-card__link {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bento-card__link:hover {
+  transform: translateX(2px);
+}
+
+/* ── Decorative glowing laptop illustration ── */
+.bento-laptop {
+  position: relative;
+  width: 138px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: perspective(500px) rotateY(-14deg) rotateX(6deg);
+}
+
+.bento-laptop__screen {
+  width: 118px;
+  height: 76px;
+  border-radius: 8px 8px 3px 3px;
+  border: 1.5px solid rgba(56, 189, 248, 0.5);
+  background: linear-gradient(145deg, rgba(16, 42, 62, 0.92), rgba(5, 18, 26, 0.95));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  box-shadow: 0 0 24px rgba(0, 229, 160, 0.22);
+}
+
+.bento-laptop__base {
+  width: 136px;
+  height: 10px;
+  border-radius: 2px 2px 8px 8px;
+  background: linear-gradient(180deg, #1f3947, #0b1922);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.bento-laptop__glow {
+  position: absolute;
+  bottom: -14px;
+  width: 120px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 229, 160, 0.45), transparent 70%);
+  filter: blur(8px);
+}
+
+/* ── Skills 4x2 Tile Grid ── */
+.bento-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.bento-skill-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 0.45rem;
+  border-radius: 12px;
+  background: rgba(7, 16, 20, 0.72);
+  border: 1px solid rgba(0, 229, 160, 0.14);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+[data-theme="light"] .bento-skill-tile {
+  background: rgba(242, 248, 246, 0.9);
+}
+
+.bento-skill-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background: rgba(0, 229, 160, 0.09);
+}
+
+.bento-skill-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.bento-skill-badge--cyan   { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+.bento-skill-badge--green  { background: rgba(0, 229, 160, 0.16);  color: #00e5a0; }
+.bento-skill-badge--slate  { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border); }
+.bento-skill-badge--gold   { background: rgba(250, 204, 21, 0.18); color: #facc15; }
+.bento-skill-badge--blue   { background: rgba(59, 130, 246, 0.2);  color: #60a5fa; }
+.bento-skill-badge--orange { background: rgba(249, 115, 22, 0.18); color: #fb923c; }
+
+[data-theme="light"] .bento-skill-badge--gold { color: #b45309; }
+
+.bento-skill-name {
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--subtle);
+  text-align: center;
+}
+
+@media (max-width: 1120px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .bento-laptop {
+    display: none;
+  }
+  .bento-skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

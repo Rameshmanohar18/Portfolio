@@ -7,7 +7,7 @@ const EXPERIENCE = [
     role: 'Software Developer',
     company: 'Deerak Solutions',
     location: 'Chennai, India',
-    period: 'Aug 2026 – Oct 2026',
+    period: 'Aug 2026 – Nov 2026',
     bullets: [
       'Built scalable enterprise ERP web applications with TypeScript and reusable, modular component architecture using Angular, RxJS, and Angular Material.',
       'Integrated REST APIs with JWT authentication, RBAC, route guards, interceptors, and validated reactive forms.',
