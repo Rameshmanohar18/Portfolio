@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { ZapIcon, WrenchIcon, LinkIcon, ReactIcon, NodeIcon } from './icons';
+import ResumeModal from './ResumeModal';
 import './Hero.css';
 
 const STATS = [
@@ -187,8 +188,9 @@ function DownloadIcon() {
 
 /* ── Main Hero ── */
 export default function Hero() {
-  const [tipIdx, setTipIdx]     = useState(null);
-  const photoWrapRef            = useRef(null);
+  const [tipIdx, setTipIdx]         = useState(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const photoWrapRef                = useRef(null);
 
   const { displayed: typedFirst, done: firstDone } = useTypewriter('Ramesh',  90, 300);
   const { displayed: typedLast }                   = useTypewriter('Manohar', 90, firstDone ? 100 : 99999);
@@ -310,16 +312,16 @@ export default function Hero() {
               onMouseMove={handleMagnet}
               onMouseLeave={handleMagnetLeave}
             >Get In Touch</a>
-            <a
-              href="/Ramesh_M_MERN_Stack_Dev_2YOE.pdf"
-              download
+            <button
+              type="button"
+              onClick={() => setResumeOpen(true)}
               className="btn btn-resume"
               onMouseMove={handleMagnet}
               onMouseLeave={handleMagnetLeave}
-              aria-label="Download Resume"
+              aria-label="Preview and Download Resume"
             >
               <DownloadIcon /> Resume
-            </a>
+            </button>
           </div>
 
           <div className="hero__stats">
@@ -347,6 +349,8 @@ export default function Hero() {
         <div className="hero__scroll-mouse"><div className="hero__scroll-wheel" /></div>
         <span className="hero__scroll-label">scroll</span>
       </div>
+
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </section>
   );
 }
