@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { GitHubIcon, LinkedInIcon, EmailIcon, MapPinIcon, ArrowUpIcon, HeartIcon } from './icons';
 import { RESUME_PDF_URL, RESUME_PDF_FILENAME } from '../data/resumeData';
 import './Footer.css';
@@ -10,11 +11,13 @@ const SOCIAL_LINKS = [
 ];
 
 const NAV_LINKS = [
-  { label: 'Skills',     href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects',   href: '#projects' },
-  { label: 'Education',  href: '#education' },
-  { label: 'Contact',    href: '#contact' },
+  { label: 'Home',       to: '/' },
+  { label: 'About',      to: '/about' },
+  { label: 'Skills',     to: '/skills' },
+  { label: 'Experience', to: '/experience' },
+  { label: 'Projects',   to: '/projects' },
+  { label: 'Education',  to: '/education' },
+  { label: 'Contact',    to: '/contact' },
 ];
 
 export default function Footer({ onOpenResume }) {
@@ -62,7 +65,7 @@ export default function Footer({ onOpenResume }) {
             <ul className="footer__nav">
               {NAV_LINKS.map(l => (
                 <li key={l.label}>
-                  <a href={l.href} className="footer__nav-link">{l.label}</a>
+                  <Link to={l.to} className="footer__nav-link">{l.label}</Link>
                 </li>
               ))}
               <li>

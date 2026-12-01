@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import './styles/global.css';
 
 import Sidebar from './components/Sidebar';
@@ -30,14 +31,30 @@ function PageLoader({ done }) {
   );
 }
 
-const SECTION_IDS = ['home', 'about', 'skills', 'experience', 'projects', 'education', 'contact'];
+function HomePage({ onOpenResume }) {
+  return (
+    <>
+      <Hero onOpenResume={onOpenResume} />
+      <AboutSkillsBento />
+    </>
+  );
+}
+
+function AboutPage() {
+  return (
+    <>
+      <AboutSkillsBento />
+      <Experience />
+    </>
+  );
+}
 
 export default function App() {
+  const { pathname }                    = useLocation();
   const [theme, setTheme]               = useState(() => localStorage.getItem('theme') || 'dark');
   const [scrollPct, setScrollPct]       = useState(0);
   const [loaderDone, setLoaderDone]     = useState(false);
   const [loaderHidden, setLoaderHidden] = useState(false);
-  const [activeId, setActiveId]         = useState('home');
   const [resumeOpen, setResumeOpen]     = useState(false);
 
   /* ── Loader ── */
@@ -46,6 +63,11 @@ export default function App() {
     const t2 = setTimeout(() => setLoaderHidden(true), 1450);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, []);
+
+  /* ── Reset scroll on route navigation ── */
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
 
   /* ── Scroll progress ── */
   useEffect(() => {
@@ -57,21 +79,6 @@ export default function App() {
     };
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  /* ── Active section tracker ── */
-  useEffect(() => {
-    const observers = SECTION_IDS.map((id) => {
-      const el = document.getElementById(id);
-      if (!el) return null;
-      const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActiveId(id); },
-        { rootMargin: '-35% 0px -55% 0px' }
-      );
-      obs.observe(el);
-      return obs;
-    });
-    return () => observers.forEach((o) => o && o.disconnect());
   }, []);
 
   /* ── Cursor spotlight ── */
@@ -98,23 +105,25 @@ export default function App() {
       <div className="scroll-progress" style={{ width: `${scrollPct}%` }} />
       <div className="cursor-spotlight" />
 
-      <Sidebar activeId={activeId} theme={theme} toggleTheme={toggleTheme} />
+      <Sidebar theme={theme} toggleTheme={toggleTheme} />
 
       <div className="app-main-wrap">
         <Navbar
-          activeId={activeId}
           theme={theme}
           toggleTheme={toggleTheme}
           onOpenResume={() => setResumeOpen(true)}
         />
         <main>
-          <Hero onOpenResume={() => setResumeOpen(true)} />
-          <AboutSkillsBento />
-          <Skills />
-          <Experience />
-          <Projects />
-          <Education />
-          <Contact onOpenResume={() => setResumeOpen(true)} />
+          <Routes>
+            <Route path="/" element={<HomePage onOpenResume={() => setResumeOpen(true)} />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/skills" element={<Skills />} />
+            <Route path="/experience" element={<Experience />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/education" element={<Education />} />
+            <Route path="/contact" element={<Contact onOpenResume={() => setResumeOpen(true)} />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         </main>
         <Footer onOpenResume={() => setResumeOpen(true)} />
       </div>

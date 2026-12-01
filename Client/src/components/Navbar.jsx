@@ -1,63 +1,46 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { SunIcon, MoonIcon, DownloadIcon } from './icons';
 import './Navbar.css';
 
 const NAV_LINKS = [
-  { label: 'Home',       href: '#home' },
-  { label: 'About',      href: '#about' },
-  { label: 'Skills',     href: '#skills' },
-  { label: 'Projects',   href: '#projects' },
-  { label: 'Education',  href: '#education' },
-  { label: 'Contact',    href: '#contact' },
+  { label: 'Home',       to: '/' },
+  { label: 'About',      to: '/about' },
+  { label: 'Skills',     to: '/skills' },
+  { label: 'Experience', to: '/experience' },
+  { label: 'Projects',   to: '/projects' },
+  { label: 'Education',  to: '/education' },
+  { label: 'Contact',    to: '/contact' },
 ];
 
-export default function Navbar({ activeId, theme, toggleTheme, onOpenResume }) {
+export default function Navbar({ theme, toggleTheme, onOpenResume }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const handleLinkClick = (e, href) => {
-    e.preventDefault();
-    setMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      const top = target.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
-    }
-  };
 
   return (
     <>
-      <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-        <a
-          href="#home"
+      <header className="navbar navbar--scrolled">
+        <Link
+          to="/"
           className="navbar__brand"
-          onClick={(e) => handleLinkClick(e, '#home')}
+          onClick={() => setMenuOpen(false)}
         >
           <span className="navbar__monogram" aria-hidden="true">R</span>
           <span className="navbar__logo">Ramesh</span>
-        </a>
+        </Link>
 
         <nav className="navbar__pill" aria-label="Top navigation">
-          {NAV_LINKS.map((link) => {
-            const id = link.href.slice(1);
-            const isActive = activeId === id;
-            return (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={(e) => handleLinkClick(e, link.href)}
-                className={`navbar__pill-link ${isActive ? 'navbar__pill-link--active' : ''}`}
-              >
-                {link.label}
-              </a>
-            );
-          })}
+          {NAV_LINKS.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
+              className={({ isActive }) =>
+                `navbar__pill-link ${isActive ? 'navbar__pill-link--active' : ''}`
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
         </nav>
 
         <div className="navbar__right">
@@ -96,14 +79,15 @@ export default function Navbar({ activeId, theme, toggleTheme, onOpenResume }) {
 
       <div className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`}>
         {NAV_LINKS.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            onClick={(e) => handleLinkClick(e, link.href)}
-            className={activeId === link.href.slice(1) ? 'nav-link--active' : ''}
+          <NavLink
+            key={link.to}
+            to={link.to}
+            end={link.to === '/'}
+            onClick={() => setMenuOpen(false)}
+            className={({ isActive }) => (isActive ? 'nav-link--active' : '')}
           >
             {link.label}
-          </a>
+          </NavLink>
         ))}
         <button
           type="button"

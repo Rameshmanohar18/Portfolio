@@ -1,3 +1,4 @@
+import { Link, useLocation } from 'react-router-dom';
 import { UserIcon, RocketIcon, CodeIcon } from './icons';
 import './AboutSkillsBento.css';
 
@@ -13,12 +14,8 @@ const CORE_SKILLS = [
 ];
 
 export default function AboutSkillsBento() {
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 80;
-    window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
-  };
+  const { pathname } = useLocation();
+  const isAboutRoute = pathname === '/about';
 
   return (
     <section id="about" className="bento-section">
@@ -43,13 +40,12 @@ export default function AboutSkillsBento() {
                 security, MongoDB optimization, and scalable React interfaces.
               </p>
 
-              <button
-                type="button"
-                onClick={() => scrollTo('experience')}
+              <Link
+                to={isAboutRoute ? '/experience' : '/about'}
                 className="bento-card__btn"
               >
-                Know More About Me →
-              </button>
+                {isAboutRoute ? 'View Work Experience →' : 'Know More About Me →'}
+              </Link>
             </div>
 
             <div className="bento-laptop" aria-hidden="true">
@@ -71,28 +67,23 @@ export default function AboutSkillsBento() {
                 <h2 className="bento-card__title">My Skills</h2>
               </div>
 
-              <button
-                type="button"
-                onClick={() => scrollTo('skills')}
-                className="bento-card__link"
-              >
+              <Link to="/skills" className="bento-card__link">
                 View All Skills →
-              </button>
+              </Link>
             </div>
 
             <div className="bento-skills-grid">
               {CORE_SKILLS.map((skill) => (
-                <button
+                <Link
                   key={skill.name}
-                  type="button"
-                  onClick={() => scrollTo('skills')}
+                  to="/skills"
                   className="bento-skill-tile"
                 >
                   <span className={`bento-skill-badge bento-skill-badge--${skill.tone}`}>
                     {skill.badge}
                   </span>
                   <span className="bento-skill-name">{skill.name}</span>
-                </button>
+                </Link>
               ))}
             </div>
           </article>

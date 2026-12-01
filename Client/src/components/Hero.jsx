@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { CodeIcon, MonitorIcon, ZapIcon, DownloadIcon, EmailIcon } from './icons';
 import { RESUME_PDF_URL, RESUME_PDF_FILENAME } from '../data/resumeData';
 import './Hero.css';
@@ -187,20 +188,12 @@ export default function Hero({ onOpenResume }) {
             </p>
 
             <div className="hero__cta">
-              <a
-                href="#projects"
-                onClick={(e) => scrollTo(e, 'projects')}
-                className="btn hero__btn-primary"
-              >
+              <Link to="/projects" className="btn hero__btn-primary">
                 View My Projects →
-              </a>
-              <a
-                href="#contact"
-                onClick={(e) => scrollTo(e, 'contact')}
-                className="btn hero__btn-outline"
-              >
+              </Link>
+              <Link to="/contact" className="btn hero__btn-outline">
                 <EmailIcon size={15} /> Get In Touch
-              </a>
+              </Link>
               <div className="hero__resume-group">
                 <button
                   type="button"

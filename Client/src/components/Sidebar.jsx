@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router-dom';
 import {
   HomeIcon,
   UserIcon,
@@ -12,23 +13,16 @@ import {
 import './Sidebar.css';
 
 const SIDEBAR_ITEMS = [
-  { id: 'home',       label: 'Home',       Icon: HomeIcon },
-  { id: 'about',      label: 'About',      Icon: UserIcon },
-  { id: 'skills',     label: 'Skills',     Icon: CodeIcon },
-  { id: 'experience', label: 'Experience', Icon: BriefcaseIcon },
-  { id: 'projects',   label: 'Projects',   Icon: FolderIcon },
-  { id: 'education',  label: 'Education',  Icon: GraduationIcon },
-  { id: 'contact',    label: 'Contact',    Icon: EmailIcon },
+  { to: '/',           label: 'Home',       Icon: HomeIcon },
+  { to: '/about',      label: 'About',      Icon: UserIcon },
+  { to: '/skills',     label: 'Skills',     Icon: CodeIcon },
+  { to: '/experience', label: 'Experience', Icon: BriefcaseIcon },
+  { to: '/projects',   label: 'Projects',   Icon: FolderIcon },
+  { to: '/education',  label: 'Education',  Icon: GraduationIcon },
+  { to: '/contact',    label: 'Contact',    Icon: EmailIcon },
 ];
 
-export default function Sidebar({ activeId, theme, toggleTheme }) {
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 80;
-    window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
-  };
-
+export default function Sidebar({ theme, toggleTheme }) {
   return (
     <aside className="sidebar" aria-label="Primary sidebar navigation">
       <div className="sidebar__profile">
@@ -42,22 +36,21 @@ export default function Sidebar({ activeId, theme, toggleTheme }) {
       </div>
 
       <nav className="sidebar__nav">
-        {SIDEBAR_ITEMS.map(({ id, label, Icon }) => {
-          const isActive = activeId === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => scrollTo(id)}
-              className={`sidebar__link ${isActive ? 'sidebar__link--active' : ''}`}
-            >
-              <span className="sidebar__link-icon">
-                <Icon size={16} />
-              </span>
-              <span>{label}</span>
-            </button>
-          );
-        })}
+        {SIDEBAR_ITEMS.map(({ to, label, Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === '/'}
+            className={({ isActive }) =>
+              `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`
+            }
+          >
+            <span className="sidebar__link-icon">
+              <Icon size={16} />
+            </span>
+            <span>{label}</span>
+          </NavLink>
+        ))}
       </nav>
 
       <div className="sidebar__theme-wrap">
