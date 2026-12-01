@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: 'Contact',    href: '#contact' },
 ];
 
-export default function Navbar({ theme, toggleTheme }) {
+export default function Navbar({ theme, toggleTheme, onOpenResume }) {
   const [menuOpen, setMenuOpen]   = useState(false);
   const [scrolled, setScrolled]   = useState(false);
   const [activeId, setActiveId]   = useState('');
@@ -78,6 +78,15 @@ export default function Navbar({ theme, toggleTheme }) {
 
         <div className="navbar__right">
           <button
+            type="button"
+            className="navbar__resume-btn"
+            onClick={onOpenResume}
+            aria-label="Open Resume Preview and Download"
+          >
+            Resume
+          </button>
+
+          <button
             className="theme-toggle"
             onClick={toggleTheme}
             aria-label="Toggle theme"
@@ -109,6 +118,16 @@ export default function Navbar({ theme, toggleTheme }) {
             {link.label}
           </a>
         ))}
+        <button
+          type="button"
+          className="mobile-menu__resume-btn"
+          onClick={() => {
+            setMenuOpen(false);
+            onOpenResume();
+          }}
+        >
+          Resume (Preview &amp; Download)
+        </button>
       </div>
     </>
   );

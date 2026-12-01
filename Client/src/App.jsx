@@ -9,6 +9,7 @@ import Projects from './components/Projects';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ResumeModal from './components/ResumeModal';
 
 /* ── Page Loader ── */
 function PageLoader({ done }) {
@@ -79,6 +80,7 @@ export default function App() {
   const [loaderDone, setLoaderDone]     = useState(false);
   const [loaderHidden, setLoaderHidden] = useState(false);
   const [activeId, setActiveId]         = useState('home');
+  const [resumeOpen, setResumeOpen]     = useState(false);
 
   /* ── Loader ── */
   useEffect(() => {
@@ -138,9 +140,9 @@ export default function App() {
       <div className="scroll-progress" style={{ width: `${scrollPct}%` }} />
       <div className="cursor-spotlight" />
       <SectionNav activeId={activeId} />
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <Navbar theme={theme} toggleTheme={toggleTheme} onOpenResume={() => setResumeOpen(true)} />
       <main>
-        <Hero />
+        <Hero onOpenResume={() => setResumeOpen(true)} />
         <Wave to="var(--surface)" />
         <Skills />
         <Wave to="var(--bg)" flip />
@@ -148,9 +150,10 @@ export default function App() {
         <Projects />
         <Education />
         <Wave to="var(--surface)" />
-        <Contact />
+        <Contact onOpenResume={() => setResumeOpen(true)} />
       </main>
-      <Footer />
+      <Footer onOpenResume={() => setResumeOpen(true)} />
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </>
   );
 }

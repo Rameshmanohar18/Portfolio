@@ -18,12 +18,12 @@ const PROJECTS = [
       { label: 'Type', value: 'Crypto Gaming' },
     ],
     description:
-      'A real-time crypto gaming platform where users deposit cryptocurrencies and play Plinko to earn rewards, withdrawable directly to their wallet. Game state is powered by Socket.io for instant low-latency updates. Supports multi-chain deposits and withdrawals. An admin panel manages betting plans, fee percentages, and platform configurations.',
-    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Solidity', 'Socket.io', 'ETH', 'BNB', 'MATIC'],
+      'Real-time crypto gaming application built with MERN and Socket.IO, supporting low-latency live updates and multi-chain payment integration. Features cryptocurrency deposits, coin selection, betting amounts, gameplay, wallet withdrawals, and an admin panel for managing betting amounts, fee percentages, and betting plans.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO', 'ETH', 'BNB', 'MATIC'],
   },
   {
     icon: '🖼️',
-    name: 'WOR-NFT Marketplace',
+    name: 'WOR-NFT',
     accent: 'purple',
     category: 'Blockchain',
     methodology: null,
@@ -33,11 +33,11 @@ const PROJECTS = [
     stats: [
       { label: 'Auth', value: 'MetaMask' },
       { label: 'Stack', value: 'MERN + Web3' },
-      { label: 'Type', value: 'NFT Platform' },
+      { label: 'Type', value: 'NFT Marketplace' },
     ],
     description:
-      'A scalable NFT marketplace built on MERN stack and Web3.js. Features MetaMask wallet authentication, smart contract integration, and real-time blockchain transactions. Designed with optimized UI performance and seamless wallet interaction for buying, selling, and trading NFTs on-chain.',
-    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Web3.js', 'MetaMask', 'Smart Contracts'],
+      'Scalable NFT marketplace using MERN, Web3.js, and MetaMask authentication with smart contract integration and real-time blockchain transactions. Supports buying, selling, and trading NFTs using cryptocurrency with auctions, fixed-price listings, multiple bidding mechanisms, user profiles, owned NFT displays, and transaction history.',
+    tech: ['MongoDB', 'React.js', 'Node.js', 'Express.js', 'Web3.js', 'MetaMask', 'Smart Contracts'],
   },
   {
     icon: '⚽',
@@ -49,13 +49,13 @@ const PROJECTS = [
     liveUrl: null,
     githubUrl: null,
     stats: [
-      { label: 'Sports', value: '9 Games' },
-      { label: 'Data', value: 'Rapid API' },
+      { label: 'Sports', value: '9 Sports' },
+      { label: 'Data', value: 'RapidAPI' },
       { label: 'Type', value: 'Sports Tracker' },
     ],
     description:
-      'A live score tracking platform where users can view live scores, scheduled matches, and completed results for nine sports including Soccer, Tennis, Volleyball, Badminton, Golf, and Basketball. Utilizes Rapid API for instant updates. Users can monitor team and player performances, follow commentary, and watch live games.',
-    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Socket.io', 'Rapid API', 'Axios'],
+      'Real-time sports application using React.js and Node.js, integrating RapidAPI for live scores, schedules, commentary, and personalized player/team tracking. Includes live, scheduled, and completed match views across 9 sports (soccer, tennis, volleyball, badminton, golf, basketball), news sections, and live game streaming features.',
+    tech: ['React.js', 'Node.js', 'RapidAPI', 'Axios'],
   },
   {
     icon: '✅',

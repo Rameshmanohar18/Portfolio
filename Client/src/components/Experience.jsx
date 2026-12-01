@@ -4,24 +4,27 @@ import './Experience.css';
 
 const EXPERIENCE = [
   {
-    role: 'Programmer',
-    company: 'Osiz Technologies Pvt. Ltd.',
-    location: 'Madurai, India',
-    period: 'Jan 2024 – May 2025',
+    role: 'Software Developer',
+    company: 'Deerak Solutions',
+    location: 'Chennai, India',
+    period: 'Aug 2026 – Oct 2026',
     bullets: [
-      'Developed and deployed full-stack applications using React.js, Node.js, Express.js, and MongoDB, improving development efficiency by 30% through reusable components and modular backend APIs.',
-      'Optimized frontend and backend performance, reducing page load time by 35% and improving API response times by 25% via query optimization and code refactoring.',
-      'Integrated RESTful APIs and third-party services, handling complex data flows and ensuring consistent error handling across client and server layers.',
+      'Built scalable enterprise ERP web applications with TypeScript and reusable, modular component architecture using Angular, RxJS, and Angular Material.',
+      'Integrated REST APIs with JWT authentication, RBAC, route guards, interceptors, and validated reactive forms.',
+      'Contributed to HR, inventory, purchase, sales, order management, dashboard, and reporting modules, with a focus on performance and maintainability.',
     ],
   },
   {
-    role: 'Software Engineer Intern',
-    company: 'Osiz Technologies Pvt. Ltd.',
+    role: 'Programmer',
+    company: 'Osiz Technologies Private Limited',
     location: 'Madurai, India',
-    period: 'Jun 2023 – Dec 2023',
+    period: 'Jul 2023 – May 2025',
     bullets: [
-      'Completed hands-on training in ReactJS, Express.js, Node.js, JavaScript, HTML, CSS, and MongoDB.',
-      'Developed proficiency in frontend and backend web development, including RESTful APIs and CRUD applications.',
+      'Developed full-stack MERN features, building Node.js/Express.js REST APIs with JWT authentication, RBAC middleware, and centralized error handling.',
+      'Reduced API response time by 25% through MongoDB indexing, query optimization, and aggregation pipelines.',
+      'Improved average page load time by 35% in React.js through performance optimization: lazy loading, memoization, and code splitting.',
+      'Integrated RESTful APIs and third-party services into the React.js frontend, managing complex data flows with consistent error handling.',
+      'Delivered features in Agile/Scrum sprints, collaborating with senior developers on code reviews and issue resolution.',
     ],
   },
 ];
@@ -33,7 +36,7 @@ export default function Experience() {
         <SectionHeader label="Career" title="Work Experience" />
         <div className="exp-timeline">
           {EXPERIENCE.map((exp, i) => (
-            <ExpCard key={exp.role} exp={exp} delay={i * 120} />
+            <ExpCard key={`${exp.company}-${exp.role}`} exp={exp} delay={i * 120} />
           ))}
         </div>
       </div>

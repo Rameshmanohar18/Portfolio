@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { ZapIcon, WrenchIcon, LinkIcon, ReactIcon, NodeIcon } from './icons';
-import ResumeModal from './ResumeModal';
+import { RESUME_PDF_URL, RESUME_PDF_FILENAME } from '../data/resumeData';
 import './Hero.css';
 
 const STATS = [
@@ -187,9 +187,8 @@ function DownloadIcon() {
 }
 
 /* ── Main Hero ── */
-export default function Hero() {
+export default function Hero({ onOpenResume }) {
   const [tipIdx, setTipIdx]         = useState(null);
-  const [resumeOpen, setResumeOpen] = useState(false);
   const photoWrapRef                = useRef(null);
 
   const { displayed: typedFirst, done: firstDone } = useTypewriter('Ramesh',  90, 300);
@@ -291,11 +290,11 @@ export default function Hero() {
           </div>
 
           <p className="hero__desc">
-            Full Stack Developer with 2+ years building production-grade MERN stack
-            applications — cutting load times by 35%, boosting API performance by 25%,
-            and shipping features that scale. I turn complex requirements into clean,
-            maintainable code and thrive in fast-moving teams where ownership and
-            impact matter.
+            MERN Stack and React.js Developer with 2+ years of experience building
+            scalable web applications — cutting API response times by 25% through
+            MongoDB indexing &amp; aggregation pipelines, and improving page load
+            times by 35% via React.js performance optimization. Experienced with
+            Socket.IO, Web3.js, JWT/RBAC, and Agile/Scrum delivery.
           </p>
 
           {/* ── CTA with Resume Download ── */}
@@ -312,16 +311,29 @@ export default function Hero() {
               onMouseMove={handleMagnet}
               onMouseLeave={handleMagnetLeave}
             >Get In Touch</a>
-            <button
-              type="button"
-              onClick={() => setResumeOpen(true)}
-              className="btn btn-resume"
-              onMouseMove={handleMagnet}
-              onMouseLeave={handleMagnetLeave}
-              aria-label="Preview and Download Resume"
-            >
-              <DownloadIcon /> Resume
-            </button>
+            <div className="hero__resume-group">
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="btn btn-resume"
+                onMouseMove={handleMagnet}
+                onMouseLeave={handleMagnetLeave}
+                aria-label="Preview and Download Resume"
+              >
+                Preview Resume
+              </button>
+              <a
+                href={RESUME_PDF_URL}
+                download={RESUME_PDF_FILENAME}
+                className="btn btn-resume-dl"
+                onMouseMove={handleMagnet}
+                onMouseLeave={handleMagnetLeave}
+                aria-label="Quick Download Resume PDF"
+                title="Quick Download PDF"
+              >
+                <DownloadIcon /> PDF
+              </a>
+            </div>
           </div>
 
           <div className="hero__stats">
@@ -349,8 +361,6 @@ export default function Hero() {
         <div className="hero__scroll-mouse"><div className="hero__scroll-wheel" /></div>
         <span className="hero__scroll-label">scroll</span>
       </div>
-
-      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </section>
   );
 }

@@ -54,9 +54,11 @@
   letter-spacing: 0.01em;
 }
 
-.contact-cta {
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-bottom: 1.8rem;
-  align-self: flex-start;
 }
 
 /* Status badge */
@@ -240,7 +242,17 @@
 }
 
 @media (max-width: 480px) {
-  .contact-item { padding: 1.1rem 1.2rem; }
-  .contact-item__value { font-size: 0.8rem; }
+  .contact-item {
+    align-items: flex-start;
+    padding: 1.1rem 1.2rem;
+  }
+  .contact-item__value {
+    font-size: 0.8rem;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
   .contact-item__icon { width: 40px; height: 40px; font-size: 1.2rem; }
+  .contact-item__arrow { display: none; }
 }

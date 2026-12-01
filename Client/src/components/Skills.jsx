@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import useReveal from '../hooks/useReveal';
-import { CodeIcon, MonitorIcon, ServerIcon, DatabaseIcon, ToolIcon, TestIcon, ApiIcon } from './icons';
+import { CodeIcon, MonitorIcon, ServerIcon, DatabaseIcon, ToolIcon, TestIcon, ShieldIcon, LinkIcon } from './icons';
 import './Skills.css';
 
 const SKILLS = [
-  { category: 'Languages',      Icon: CodeIcon,     level: 90, color: 'green',  items: ['JavaScript (ES6+)', 'TypeScript', 'HTML5', 'CSS3'] },
-  { category: 'Frontend',       Icon: MonitorIcon,  level: 92, color: 'purple', items: ['React.js', 'Redux Toolkit', 'Tailwind CSS', 'Material UI'] },
-  { category: 'Backend',        Icon: ServerIcon,   level: 85, color: 'green',  items: ['Node.js', 'Express.js', 'Socket.io'] },
-  { category: 'Database',       Icon: DatabaseIcon, level: 80, color: 'blue',   items: ['MongoDB', 'MySQL', 'Firebase'] },
-  { category: 'Tools',          Icon: ToolIcon,     level: 88, color: 'purple', items: ['Git', 'GitHub', 'Postman', 'Jira', 'VS Code'] },
-  { category: 'Testing & Build',Icon: TestIcon,     level: 75, color: 'blue',   items: ['Vitest', 'Webpack', 'ESLint', 'Prettier'] },
-  { category: 'API Integration',Icon: ApiIcon,      level: 87, color: 'green',  items: ['Axios', 'REST API', 'Rapid API'] },
+  { category: 'Frontend',        Icon: MonitorIcon,  level: 92, color: 'purple', items: ['React.js', 'Redux Toolkit', 'JavaScript (ES6+)', 'TypeScript', 'Angular', 'RxJS', 'Tailwind CSS', 'Material UI'] },
+  { category: 'Backend',         Icon: ServerIcon,   level: 88, color: 'green',  items: ['Node.js', 'Express.js', 'REST APIs', 'Socket.IO', 'Middleware', 'Error Handling'] },
+  { category: 'Database',        Icon: DatabaseIcon, level: 84, color: 'blue',   items: ['MongoDB', 'Indexing', 'Aggregation Pipelines', 'Query Optimization', 'MySQL'] },
+  { category: 'Auth & Security', Icon: ShieldIcon,   level: 86, color: 'green',  items: ['JWT Authentication', 'Authorization', 'RBAC', 'Route Guards', 'Interceptors'] },
+  { category: 'Web3',            Icon: LinkIcon,     level: 82, color: 'purple', items: ['Web3.js', 'MetaMask', 'Smart Contracts'] },
+  { category: 'Tools & Agile',   Icon: ToolIcon,     level: 88, color: 'blue',   items: ['Git', 'GitHub', 'Postman', 'Jira', 'VS Code', 'Agile/Scrum'] },
+  { category: 'Testing & Build', Icon: TestIcon,     level: 78, color: 'green',  items: ['Vitest', 'Webpack', 'ESLint', 'Prettier', 'Unit Testing'] },
+  { category: 'Core Web',        Icon: CodeIcon,     level: 90, color: 'purple', items: ['HTML5', 'CSS3', 'Angular Material', 'RapidAPI'] },
 ];
 
 export default function Skills() {

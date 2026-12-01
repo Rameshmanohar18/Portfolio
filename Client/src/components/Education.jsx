@@ -5,14 +5,14 @@ import './Education.css';
 const EDUCATION = [
   {
     degree: 'Master of Computer Applications (MCA)',
-    school: 'KLN College of Engineering',
+    school: 'KLN College Of Engineering',
     cgpa: '7.8',
     period: '2021 – 2023',
     Icon: GraduationIcon,
   },
   {
     degree: 'Bachelor of Computer Applications (BCA)',
-    school: 'Thiagarajar College',
+    school: 'Thiagarajar Arts and Science College',
     cgpa: '8.59',
     period: '2018 – 2021',
     Icon: GraduationIcon,
@@ -43,7 +43,7 @@ const CERTIFICATIONS = [
     Icon: AwardIcon,
     name: 'IBM Developer Skills Certificate',
     issuer: 'MERN Full Stack Development',
-    period: 'Sep 2025 – April 2026',
+    period: 'Sep 2025 – Apr 2026',
   },
 ];
 

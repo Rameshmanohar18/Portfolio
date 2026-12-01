@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import useReveal from '../hooks/useReveal';
 import { EmailIcon, PhoneIcon, LinkedInIcon, GitHubIcon, CheckIcon } from './icons';
+import { RESUME_PDF_URL, RESUME_PDF_FILENAME } from '../data/resumeData';
 import './Contact.css';
 
 const CONTACTS = [
@@ -34,7 +35,7 @@ const CONTACTS = [
   },
 ];
 
-export default function Contact() {
+export default function Contact({ onOpenResume }) {
   const { ref, visible } = useReveal();
 
   return (
@@ -56,12 +57,29 @@ export default function Contact() {
               I'm currently open to new opportunities. Whether you have a project
               in mind, a question, or just want to say hi — my inbox is always open.
             </p>
-            <a
-              href="mailto:rameshmanohar2001m@gmail.com"
-              className={`btn btn-primary contact-cta reveal ${visible ? 'visible' : ''}`}
-            >
-              Send a Message →
-            </a>
+            <div className={`contact-actions reveal ${visible ? 'visible' : ''}`}>
+              <a
+                href="mailto:rameshmanohar2001m@gmail.com"
+                className="btn btn-primary"
+              >
+                Send a Message →
+              </a>
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="btn btn-outline"
+              >
+                View Resume
+              </button>
+              <a
+                href={RESUME_PDF_URL}
+                download={RESUME_PDF_FILENAME}
+                className="btn btn-outline"
+                aria-label="Download Resume PDF"
+              >
+                ↓ PDF
+              </a>
+            </div>
 
             {/* Status badge */}
             <div className={`contact-status reveal ${visible ? 'visible' : ''}`}>

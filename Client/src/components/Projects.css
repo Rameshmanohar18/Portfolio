@@ -38,8 +38,9 @@
 /* ===== GRID ===== */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 1.8rem;
+  align-items: stretch;
 }
 
 /* Staggered grid children */
@@ -56,6 +57,8 @@
   border: 1px solid var(--border);
   border-radius: 22px;
   padding: 2rem;
+  min-width: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -175,7 +178,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 1rem;
   position: relative;
   z-index: 1;
 }
@@ -183,8 +186,10 @@
 .project-card__badges {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.5rem;
-  flex-shrink: 0;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 /* Featured badge */
@@ -256,6 +261,7 @@
   transition: filter var(--transition-base);
   position: relative;
   z-index: 1;
+  overflow-wrap: anywhere;
 }
 [data-theme="light"] .project-card__name {
   background: linear-gradient(135deg, #0f0f1a 40%, #3a3a60);
@@ -283,7 +289,8 @@
 
 /* ===== STATS ROW ===== */
 .project-card__stats {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   background: rgba(255,255,255,0.03);
   border: 1px solid var(--border);
@@ -295,7 +302,7 @@
 [data-theme="light"] .project-card__stats { background: rgba(0,0,0,0.03); }
 
 .project-card__stat {
-  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -312,8 +319,10 @@
   font-weight: 700;
   font-size: var(--text-sm);
   color: var(--text);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   letter-spacing: -0.2px;
+  line-height: 1.25;
+  text-align: center;
 }
 .project-card__stat-label {
   font-family: var(--font-mono);
@@ -321,7 +330,9 @@
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  line-height: 1;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 /* ===== DIVIDER ===== */
@@ -351,6 +362,7 @@
   overflow: hidden;
   position: relative;
   z-index: 1;
+  overflow-wrap: anywhere;
 }
 .project-card:hover .project-card__desc { color: var(--body-text, #a0a0c0); }
 [data-theme="light"] .project-card__desc { color: var(--body-text-soft); }
@@ -400,9 +412,108 @@
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 640px) {
-  .projects-grid { grid-template-columns: 1fr; }
-  .project-card { padding: 1.6rem; }
-  .project-card__stat-val { font-size: 0.72rem; }
+  .projects-subtitle {
+    margin-top: -1.6rem;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .projects-filters {
+    gap: 0.5rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .projects-filter-btn {
+    flex: 1 1 calc(50% - 0.5rem);
+    padding-inline: 0.75rem;
+    text-align: center;
+  }
+
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+
+  .project-card {
+    padding: 1.35rem;
+    border-radius: 18px;
+    gap: 0.9rem;
+  }
+
+  .project-card::after {
+    border-radius: 18px;
+  }
+
+  .project-card__top {
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .project-card__badges {
+    gap: 0.4rem;
+  }
+
+  .project-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 1.45rem;
+  }
+
+  .project-card__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-card__stat {
+    align-items: flex-start;
+    padding: 0.72rem 0.85rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .project-card__stat:last-child {
+    border-bottom: none;
+  }
+
+  .project-card__stat-val,
+  .project-card__stat-label {
+    text-align: left;
+  }
+
+  .project-card__stat-val {
+    font-size: 0.78rem;
+  }
+
+  .project-card__desc {
+    font-size: 0.86rem;
+    line-height: 1.72;
+  }
+
+  .project-card__links {
+    flex-direction: column;
+  }
+
+  .project-card__link {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .project-card {
+    padding: 1.1rem;
+  }
+
+  .project-card__top {
+    flex-direction: column;
+  }
+
+  .project-card__badges {
+    justify-content: flex-start;
+  }
+
+  .projects-filter-btn {
+    flex-basis: 100%;
+  }
 }
 
 /* ===== PROJECT LINKS ===== */
@@ -427,6 +538,8 @@
   border: 1px solid transparent;
   text-decoration: none;
   letter-spacing: 0.3px;
+  min-width: 0;
+  justify-content: center;
   transition: background var(--transition-fast), border-color var(--transition-fast),
               box-shadow var(--transition-fast), transform var(--transition-spring);
 }
@@ -543,6 +656,7 @@
   border: 1px solid;
   letter-spacing: 0.5px;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .project-card__category--green  { color: var(--accent);  border-color: rgba(0,229,160,0.3);   background: rgba(0,229,160,0.06); }
 .project-card__category--purple { color: var(--accent2); border-color: rgba(124,92,252,0.3);  background: rgba(124,92,252,0.06); }

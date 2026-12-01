@@ -30,6 +30,7 @@ export const DatabaseIcon = ({ size = 20 }) => <svg {...props(size)}><ellipse cx
 export const ToolIcon     = ({ size = 20 }) => <svg {...props(size)}><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>;
 export const TestIcon     = ({ size = 20 }) => <svg {...props(size)}><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v11m0 0H5a2 2 0 00-2 2v4a2 2 0 002 2h4m0-6h10m0 0a2 2 0 012 2v4a2 2 0 01-2 2H9"/></svg>;
 export const ApiIcon      = ({ size = 20 }) => <svg {...props(size)}><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>;
+export const ShieldIcon   = ({ size = 20 }) => <svg {...props(size)}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>;
 
 /* ── Education ── */
 export const GraduationIcon = ({ size = 20 }) => <svg {...props(size)}><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>;

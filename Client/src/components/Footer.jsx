@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { GitHubIcon, LinkedInIcon, EmailIcon, MapPinIcon, ArrowUpIcon, HeartIcon } from './icons';
+import { RESUME_PDF_URL, RESUME_PDF_FILENAME } from '../data/resumeData';
 import './Footer.css';
 
 const SOCIAL_LINKS = [
@@ -16,7 +17,7 @@ const NAV_LINKS = [
   { label: 'Contact',    href: '#contact' },
 ];
 
-export default function Footer() {
+export default function Footer({ onOpenResume }) {
   const [launched, setLaunched] = useState(false);
   const [visible, setVisible]   = useState(false);
 
@@ -64,6 +65,16 @@ export default function Footer() {
                   <a href={l.href} className="footer__nav-link">{l.label}</a>
                 </li>
               ))}
+              <li>
+                <button type="button" onClick={onOpenResume} className="footer__nav-link">
+                  Preview Resume
+                </button>
+              </li>
+              <li>
+                <a href={RESUME_PDF_URL} download={RESUME_PDF_FILENAME} className="footer__nav-link">
+                  Download Resume (PDF)
+                </a>
+              </li>
             </ul>
           </div>
 
