@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import useReveal from '../hooks/useReveal';
 import './Projects.css';
 
@@ -99,7 +100,14 @@ const FILTERS = ['All', 'Frontend', 'Full Stack', 'Blockchain'];
 
 export default function Projects() {
   const { ref, visible } = useReveal();
+  const { state } = useLocation();
+  const highlightedName = state?.highlightProject || null;
   const [activeFilter, setActiveFilter] = useState('All');
+
+  useEffect(() => {
+    if (!highlightedName) return;
+    setActiveFilter('All');
+  }, [highlightedName]);
 
   const filtered = activeFilter === 'All'
     ? PROJECTS
@@ -132,7 +140,13 @@ export default function Projects() {
 
         <div className="projects-grid">
           {filtered.map((project, i) => (
-            <ProjectCard key={project.name} project={project} index={i} delay={i * 100} />
+            <ProjectCard
+              key={project.name}
+              project={project}
+              index={i}
+              delay={i * 100}
+              highlighted={highlightedName === project.name}
+            />
           ))}
         </div>
 
@@ -144,9 +158,15 @@ export default function Projects() {
   );
 }
 
-function ProjectCard({ project, index, delay }) {
+function ProjectCard({ project, index, delay, highlighted }) {
   const { ref, visible } = useReveal();
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(Boolean(highlighted));
+
+  useEffect(() => {
+    if (!highlighted || !ref.current) return;
+    setExpanded(true);
+    ref.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [highlighted, ref]);
 
   const handleTilt = (e) => {
     const card = e.currentTarget;
@@ -160,7 +180,7 @@ function ProjectCard({ project, index, delay }) {
   return (
     <div
       ref={ref}
-      className={`project-card project-card--${project.accent} reveal ${visible ? 'visible' : ''} ${expanded ? 'project-card--expanded' : ''}`}
+      className={`project-card project-card--${project.accent} reveal ${visible ? 'visible' : ''} ${expanded ? 'project-card--expanded' : ''} ${highlighted ? 'project-card--highlighted' : ''}`}
       style={{ transitionDelay: `${delay}ms` }}
       onMouseMove={handleTilt}
       onMouseLeave={resetTilt}
