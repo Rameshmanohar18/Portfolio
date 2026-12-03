@@ -36,6 +36,7 @@ const PROJECTS = [
         'SkillTrack is an enterprise-grade, full-stack Developer Operating System designed to help developers manage their learning journey, track productivity, organize job applications, and accelerate interview preparation in a unified keyboard-first workspace.',
       architecture:
         'Five-tier layered backend architecture: Routes → Controllers → Services → Repositories → Models, backed by MongoDB aggregation pipelines and automated security middleware (Helmet, rate limiting, bcrypt, JWT HTTP-only cookies, and RBAC).',
+      engineeringHeading: 'Architecture, Security & DevSecOps Highlights',
       engineeringDetails: [
         {
           title: 'Modular 5-Tier Backend (25 Domain Modules)',
@@ -110,6 +111,13 @@ const PROJECTS = [
     ],
     description:
       'Full-stack personal productivity, time management, and circadian rhythm analytics platform built with React, TypeScript, Express 5, MongoDB, and Socket.IO. Features a 48-slot (30-min) daily tracker, sleep analytics, Pomodoro deep-work sessions, CSV/PNG report exports, Google OAuth with HTTP-only JWT cookies, and read-only sharing.',
+    keyPoints: [
+      '48-Slot Daily Time Grid (30-minute intervals) with category tagging, notes, and wasted-time breakdown.',
+      'Circadian Rhythm & Sleep Analytics tracking sleep duration, bedtime regularity, and wake-up consistency.',
+      'Google OAuth 2.0 Authentication with stateless JWT sessions stored in secure HTTP-only cookies.',
+      'Real-Time Synchronization & user presence powered by Socket.IO events alongside Zustand + React Query caching.',
+      'CSV & PNG Report Exports (html-to-image, Web Share API), Pomodoro Web Audio alerts, and permission-controlled read-only sharing.',
+    ],
     tech: ['React 18', 'TypeScript', 'Zustand', 'React Query', 'Node.js', 'Express 5', 'MongoDB', 'Socket.IO', 'Google OAuth'],
     caseStudy: {
       fullTitle: 'Time Tracker – Productivity & Circadian Rhythm Analytics',
@@ -118,6 +126,29 @@ const PROJECTS = [
         'A full-stack time management and sleep analytics application enabling users to track daily activities in 30-minute intervals, analyze productivity patterns, monitor sleep schedules, and improve daily consistency through data-driven insights.',
       architecture:
         'Modular full-stack architecture with feature-based backend modules, centralized API services, Zustand + React Query client state management, and real-time WebSocket synchronization via Socket.IO.',
+      engineeringHeading: 'Architecture, Security & Real-Time Engineering',
+      engineeringDetails: [
+        {
+          title: '48-Slot Interval & Circadian Engine',
+          detail:
+            'Models every day into 48 half-hour intervals with category tagging, wasted-time analysis, and multi-range (daily, monthly, yearly, custom) sleep & productivity analytics.',
+        },
+        {
+          title: 'Google OAuth 2.0 & HTTP-Only JWT Auth',
+          detail:
+            'Secures user sessions via Google OAuth 2.0 sign-in, HTTP-only JWT cookies, and permission-controlled read-only share links.',
+        },
+        {
+          title: 'Real-Time Sync & State Architecture',
+          detail:
+            'Combines Socket.IO WebSocket events for instant tracker updates and presence with Zustand UI state and React Query server caching.',
+        },
+        {
+          title: 'Browser APIs & Cross-Device UX',
+          detail:
+            'Integrates html-to-image PNG report exports, CSV downloads, Web Share & Clipboard APIs, Web Audio Pomodoro alerts, and responsive desktop/iPad Pro 13-inch/mobile layouts.',
+        },
+      ],
       metrics: [
         { value: '48', label: 'Daily 30-Min Slots' },
         { value: 'CSV/PNG', label: 'Report Exports' },

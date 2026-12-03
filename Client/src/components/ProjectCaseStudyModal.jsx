@@ -102,7 +102,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
           {/* ── Important Engineering & Security Points ── */}
           {caseStudy.engineeringDetails && (
             <section className="project-modal__section">
-              <h3>Architecture, Security &amp; DevSecOps Highlights</h3>
+              <h3>{caseStudy.engineeringHeading || 'Architecture & Engineering Highlights'}</h3>
               <div className="project-modal__eng-grid">
                 {caseStudy.engineeringDetails.map((item) => (
                   <div key={item.title} className="project-modal__eng-card">
