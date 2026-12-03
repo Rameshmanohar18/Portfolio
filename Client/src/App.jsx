@@ -13,6 +13,7 @@ import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
+import CustomCursor from './components/CustomCursor';
 
 /* ── Page Loader ── */
 function PageLoader({ done }) {
@@ -104,6 +105,7 @@ export default function App() {
 
       <div className="scroll-progress" style={{ width: `${scrollPct}%` }} />
       <div className="cursor-spotlight" />
+      <CustomCursor />
 
       <Sidebar theme={theme} toggleTheme={toggleTheme} />
 
