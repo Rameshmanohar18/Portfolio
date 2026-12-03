@@ -1,21 +1,171 @@
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import useReveal from '../hooks/useReveal';
+import ProjectCaseStudyModal from './ProjectCaseStudyModal';
 import './Projects.css';
 
 const PROJECTS = [
+  {
+    icon: '🚀',
+    name: 'SkillTrack – Developer OS',
+    accent: 'green',
+    category: 'Full Stack',
+    methodology: '5-Tier Architecture · DevSecOps',
+    featured: true,
+    liveUrl: null,
+    githubUrl: null,
+    stats: [
+      { label: 'Frontend', value: '27 Pages' },
+      { label: 'Backend', value: '25 Modules' },
+      { label: 'API Tiers', value: '5 Layers' },
+    ],
+    description:
+      'An enterprise-grade MERN stack Developer OS unifying skill tracking, productivity analytics, ATS resume building, job management, coding practice, and gamification. Built with TypeScript, JWT HTTP-only auth, RBAC, a 5-tier REST API, and DevSecOps CI/CD.',
+    keyPoints: [
+      '5-Tier Backend Architecture (Routes → Controllers → Services → Repositories → Models) across 25 modular domain APIs.',
+      'Security Hardening with JWT in HTTP-only cookies, bcrypt hashing, Helmet headers, rate limiting, and RBAC admin guards.',
+      '6-Template ATS Resume Builder with PDF export, job-description keyword matching, Job Tracker, and DSA practice.',
+      '90-day activity heatmaps, Pomodoro focus sessions, smart background reminders, and XP/level gamification via MongoDB aggregation pipelines.',
+      'Automated DevSecOps CI/CD running Gitleaks secret scanning, Semgrep SAST, Trivy container scans, npm audit, and Docker Compose.',
+    ],
+    tech: ['React 19', 'TypeScript', 'Node.js 22', 'Express 5', 'MongoDB', 'JWT / RBAC', 'Docker', 'DevSecOps'],
+    caseStudy: {
+      fullTitle: 'SkillTrack – Developer OS & Skill Challenge Tracker',
+      subtitle: 'Full-Stack Developer Productivity & Career Management Platform',
+      overview:
+        'SkillTrack is an enterprise-grade, full-stack Developer Operating System designed to help developers manage their learning journey, track productivity, organize job applications, and accelerate interview preparation in a unified keyboard-first workspace.',
+      architecture:
+        'Five-tier layered backend architecture: Routes → Controllers → Services → Repositories → Models, backed by MongoDB aggregation pipelines and automated security middleware (Helmet, rate limiting, bcrypt, JWT HTTP-only cookies, and RBAC).',
+      engineeringDetails: [
+        {
+          title: 'Modular 5-Tier Backend (25 Domain Modules)',
+          detail:
+            'Decouples HTTP routing, request validation, business rules, Mongoose data repositories, and schema models for clean testability and separation of concerns.',
+        },
+        {
+          title: 'Security & Access Control Layer',
+          detail:
+            'Combines HTTP-only JWT cookies, salted bcrypt password hashing, Helmet security headers, endpoint rate limiting, and Role-Based Access Control (RBAC) for admin routes.',
+        },
+        {
+          title: 'Automated DevSecOps Pipeline',
+          detail:
+            'GitHub Actions workflow enforces Gitleaks secret detection, Semgrep static analysis (SAST), npm audit dependency checks, and Trivy Docker image vulnerability scanning.',
+        },
+        {
+          title: 'Keyboard-First UX & Data Aggregation',
+          detail:
+            'Features a global command palette across 27 React 19 pages, 6-template ATS resume PDF export with JD keyword matching, and MongoDB aggregation pipelines for 90-day streak heatmaps.',
+        },
+      ],
+      metrics: [
+        { value: '27', label: 'Frontend Feature Pages' },
+        { value: '25', label: 'Backend Domain Modules' },
+        { value: '6', label: 'ATS Resume Templates' },
+        { value: '5', label: 'Backend Architecture Layers' },
+      ],
+      features: [
+        'Developer Dashboard with productivity analytics and progress tracking',
+        'Skill & Habit Tracker with daily streaks and 90-day activity heatmaps',
+        'Focus Timer and Pomodoro productivity management',
+        'ATS Resume Builder with 6 templates, PDF export, and JD keyword matching',
+        'Job Application Tracker and Interview Preparation Management',
+        'DSA Coding Practice, Learning Roadmaps, and Technical Notes',
+        'Gamification Engine with XP points, developer levels, and achievement badges',
+        'Admin Dashboard with Role-Based Access Control (RBAC)',
+        'Keyboard-first navigation with global command palette',
+        'Automated DevSecOps pipeline (Gitleaks, Semgrep, Trivy, npm Audit)',
+      ],
+      stackBreakdown: [
+        { label: 'Frontend', value: 'React 19, TypeScript, Vite, React Router, CSS' },
+        { label: 'Backend', value: 'Node.js 22, Express.js 5, TypeScript' },
+        { label: 'Database', value: 'MongoDB, Mongoose (Aggregation Pipelines)' },
+        { label: 'Security', value: 'JWT, HTTP-only Cookies, bcrypt, Helmet, Rate Limiting, RBAC' },
+        { label: 'DevSecOps', value: 'GitHub Actions, Gitleaks, Semgrep, Trivy, npm Audit, Docker' },
+        { label: 'Deployment', value: 'Render, Vercel, Docker Compose' },
+      ],
+      highlights: [
+        'Modular feature-based backend architecture',
+        'JWT authentication & RBAC',
+        'MongoDB aggregation pipelines',
+        'Background smart reminders',
+        'Docker-based deployment',
+        'Automated security scanning',
+      ],
+    },
+  },
+  {
+    icon: '⏱️',
+    name: 'Time Tracker',
+    accent: 'blue',
+    category: 'Full Stack',
+    methodology: 'Google OAuth · Socket.IO',
+    featured: false,
+    liveUrl: null,
+    githubUrl: null,
+    stats: [
+      { label: 'Daily Grid', value: '48 Slots' },
+      { label: 'Sync', value: 'Socket.IO' },
+      { label: 'Auth', value: 'Google OAuth' },
+    ],
+    description:
+      'Full-stack personal productivity, time management, and circadian rhythm analytics platform built with React, TypeScript, Express 5, MongoDB, and Socket.IO. Features a 48-slot (30-min) daily tracker, sleep analytics, Pomodoro deep-work sessions, CSV/PNG report exports, Google OAuth with HTTP-only JWT cookies, and read-only sharing.',
+    tech: ['React 18', 'TypeScript', 'Zustand', 'React Query', 'Node.js', 'Express 5', 'MongoDB', 'Socket.IO', 'Google OAuth'],
+    caseStudy: {
+      fullTitle: 'Time Tracker – Productivity & Circadian Rhythm Analytics',
+      subtitle: 'Full-Stack Personal Productivity, Time Management & Sleep Analytics Platform',
+      overview:
+        'A full-stack time management and sleep analytics application enabling users to track daily activities in 30-minute intervals, analyze productivity patterns, monitor sleep schedules, and improve daily consistency through data-driven insights.',
+      architecture:
+        'Modular full-stack architecture with feature-based backend modules, centralized API services, Zustand + React Query client state management, and real-time WebSocket synchronization via Socket.IO.',
+      metrics: [
+        { value: '48', label: 'Daily 30-Min Slots' },
+        { value: 'CSV/PNG', label: 'Report Exports' },
+        { value: 'OAuth 2.0', label: 'HTTP-Only JWT' },
+        { value: 'Real-Time', label: 'Socket.IO Sync' },
+      ],
+      features: [
+        '48-Slot Daily Time Tracker (30-min intervals) with category tags & wasted-time analysis',
+        'Productivity Analytics across daily, monthly, yearly, and custom date ranges',
+        'Sleep & Circadian Analytics tracking duration, bedtimes, and wake-up consistency',
+        'Deep Work & Pomodoro Timer with configurable intervals and Web Audio alerts',
+        'Habit & Goal Management with personal goals and countdown milestones',
+        'Interactive Reports exported as CSV or visual PNG cards via html-to-image',
+        'Google OAuth 2.0 authentication with JWT HTTP-only cookies',
+        'Real-Time Synchronization and presence updates powered by Socket.IO',
+        'Permission-controlled Read-Only Sharing links for productivity summaries',
+        'Responsive layouts tailored for desktop, iPad Pro 13-inch, and mobile devices',
+      ],
+      stackBreakdown: [
+        { label: 'Frontend', value: 'React 18, TypeScript, Vite, Zustand, React Query, React Router' },
+        { label: 'Backend', value: 'Node.js, Express.js 5, TypeScript, Socket.IO' },
+        { label: 'Database', value: 'MongoDB, Mongoose' },
+        { label: 'Auth', value: 'Google OAuth 2.0, JWT, HTTP-only Cookies' },
+        { label: 'Browser APIs', value: 'html-to-image, Web Share API, Clipboard API, Web Audio API' },
+        { label: 'Deployment', value: 'Vercel' },
+      ],
+      highlights: [
+        '48-slot circadian & time grid',
+        'Google OAuth 2.0 + HTTP-only JWT',
+        'Socket.IO real-time sync',
+        'Zustand + React Query state layer',
+        'CSV & PNG report exports',
+        'Read-only permission-controlled sharing',
+      ],
+    },
+  },
   {
     icon: '🎰',
     name: 'House of Plinko',
     accent: 'green',
     category: 'Blockchain',
     methodology: 'Scrum · Agile',
-    featured: true,
+    featured: false,
     liveUrl: null,
     githubUrl: null,
     stats: [
       { label: 'Real-time', value: 'Socket.io' },
-      { label: 'Chains', value: '3 (ETH/BNB/MATIC)' },
+      { label: 'Chains', value: 'Multi-Chain' },
       { label: 'Type', value: 'Crypto Gaming' },
     ],
     description:
@@ -34,7 +184,7 @@ const PROJECTS = [
     stats: [
       { label: 'Auth', value: 'MetaMask' },
       { label: 'Stack', value: 'MERN + Web3' },
-      { label: 'Type', value: 'NFT Marketplace' },
+      { label: 'Type', value: 'NFT Market' },
     ],
     description:
       'Scalable NFT marketplace using MERN, Web3.js, and MetaMask authentication with smart contract integration and real-time blockchain transactions. Supports buying, selling, and trading NFTs using cryptocurrency with auctions, fixed-price listings, multiple bidding mechanisms, user profiles, owned NFT displays, and transaction history.',
@@ -103,6 +253,7 @@ export default function Projects() {
   const { state } = useLocation();
   const highlightedName = state?.highlightProject || null;
   const [activeFilter, setActiveFilter] = useState('All');
+  const [caseStudyProject, setCaseStudyProject] = useState(null);
 
   useEffect(() => {
     if (!highlightedName) return;
@@ -146,6 +297,7 @@ export default function Projects() {
               index={i}
               delay={i * 100}
               highlighted={highlightedName === project.name}
+              onOpenCaseStudy={() => setCaseStudyProject(project)}
             />
           ))}
         </div>
@@ -154,11 +306,16 @@ export default function Projects() {
           <p className="projects-empty">No projects in this category yet.</p>
         )}
       </div>
+
+      <ProjectCaseStudyModal
+        project={caseStudyProject}
+        onClose={() => setCaseStudyProject(null)}
+      />
     </section>
   );
 }
 
-function ProjectCard({ project, index, delay, highlighted }) {
+function ProjectCard({ project, index, delay, highlighted, onOpenCaseStudy }) {
   const { ref, visible } = useReveal();
   const [expanded, setExpanded] = useState(Boolean(highlighted));
 
@@ -226,14 +383,32 @@ function ProjectCard({ project, index, delay, highlighted }) {
         {project.description}
       </p>
 
+      {expanded && project.keyPoints && (
+        <ul className="project-card__points">
+          {project.keyPoints.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      )}
+
       <div className="project-card__tags">
         {project.tech.map((t) => (
           <span key={t} className={`tag tag-${project.accent}`}>{t}</span>
         ))}
       </div>
 
-      {(project.liveUrl || project.githubUrl) && (
+      {(project.liveUrl || project.githubUrl || project.caseStudy) && (
         <div className="project-card__links">
+          {project.caseStudy && (
+            <button
+              type="button"
+              onClick={onOpenCaseStudy}
+              className={`project-card__link project-card__link--case project-card__link--${project.accent}`}
+              aria-label={`View case study for ${project.name}`}
+            >
+              📐 Case Study &amp; Architecture
+            </button>
+          )}
           {project.liveUrl && (
             <a
               href={project.liveUrl}

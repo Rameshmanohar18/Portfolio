@@ -15,7 +15,7 @@ export const SKILL_CATEGORIES = [
         whereUsed: 'Osiz Technologies · Personal Projects',
         whatBuilt:
           'Built production single-page apps and improved average page load time by 35% through lazy loading, memoization, and code splitting.',
-        projects: ['House of Plinko', 'WOR-NFT', 'Live Scores', 'Habit Tracking App', 'Portfolio'],
+        projects: ['SkillTrack – Developer OS', 'Time Tracker', 'House of Plinko', 'WOR-NFT', 'Live Scores', 'Habit Tracking App', 'Portfolio'],
       },
       {
         name: 'JavaScript (ES6+)',
@@ -28,10 +28,10 @@ export const SKILL_CATEGORIES = [
       {
         name: 'TypeScript',
         level: 'Core',
-        whereUsed: 'Deerak Solutions',
+        whereUsed: 'Deerak Solutions · SkillTrack',
         whatBuilt:
-          'Typed enterprise ERP modules, strict API response contracts, and reusable strongly-typed UI components.',
-        projects: ['Enterprise ERP Modules'],
+          'Typed enterprise ERP modules, strict API response contracts, and full-stack TypeScript architecture across React 19 & Express 5.',
+        projects: ['SkillTrack – Developer OS', 'Time Tracker', 'Enterprise ERP Modules'],
       },
       {
         name: 'Redux Toolkit',
@@ -112,18 +112,18 @@ export const SKILL_CATEGORIES = [
       {
         name: 'Node.js',
         level: 'Core',
-        whereUsed: 'Osiz Technologies',
+        whereUsed: 'Osiz Technologies · SkillTrack',
         whatBuilt:
-          'Built scalable backend services powering NFT marketplaces, real-time crypto gaming, and live sports APIs.',
-        projects: ['House of Plinko', 'WOR-NFT', 'Live Scores'],
+          'Built scalable backend services powering SkillTrack Developer OS (25 modular domain APIs), NFT marketplaces, real-time crypto gaming, and live sports APIs.',
+        projects: ['SkillTrack – Developer OS', 'Time Tracker', 'House of Plinko', 'WOR-NFT', 'Live Scores'],
       },
       {
         name: 'Express.js',
         level: 'Core',
-        whereUsed: 'Osiz Technologies',
+        whereUsed: 'Osiz Technologies · SkillTrack',
         whatBuilt:
-          'Designed modular REST API routes, JWT/RBAC middleware chains, and admin control endpoints.',
-        projects: ['House of Plinko', 'WOR-NFT', 'Live Scores'],
+          'Designed 5-tier layered REST API routes (Routes → Controllers → Services → Repositories → Models), JWT/RBAC middleware chains, and admin endpoints.',
+        projects: ['SkillTrack – Developer OS', 'Time Tracker', 'House of Plinko', 'WOR-NFT', 'Live Scores'],
       },
       {
         name: 'REST APIs',
@@ -144,10 +144,10 @@ export const SKILL_CATEGORIES = [
       {
         name: 'Socket.IO',
         level: 'Core',
-        whereUsed: 'Osiz Technologies',
+        whereUsed: 'Osiz Technologies · Time Tracker',
         whatBuilt:
-          'Low-latency bidirectional WebSocket rooms for live Plinko gameplay, betting updates, and real-time feeds.',
-        projects: ['House of Plinko'],
+          'Low-latency bidirectional WebSocket rooms for real-time tracker sync, user presence, live Plinko gameplay, and betting updates.',
+        projects: ['Time Tracker', 'House of Plinko'],
       },
       {
         name: 'Third-party API Integration',
@@ -180,10 +180,10 @@ export const SKILL_CATEGORIES = [
       {
         name: 'MongoDB',
         level: 'Core',
-        whereUsed: 'Osiz Technologies',
+        whereUsed: 'Osiz Technologies · SkillTrack',
         whatBuilt:
-          'Modeled collections for NFT listings, transaction histories, gaming bets, and user profiles.',
-        projects: ['House of Plinko', 'WOR-NFT'],
+          'Modeled collections and aggregation pipelines for SkillTrack analytics/heatmaps, NFT listings, transaction histories, gaming bets, and user profiles.',
+        projects: ['SkillTrack – Developer OS', 'Time Tracker', 'House of Plinko', 'WOR-NFT'],
       },
       {
         name: 'Mongoose',
@@ -240,10 +240,10 @@ export const SKILL_CATEGORIES = [
       {
         name: 'JWT Authentication',
         level: 'Core',
-        whereUsed: 'Osiz Technologies · Deerak Solutions',
+        whereUsed: 'Osiz Technologies · Deerak Solutions · SkillTrack',
         whatBuilt:
-          'Stateless access/refresh token flows with HTTP interceptors and protected API verification.',
-        projects: ['House of Plinko', 'WOR-NFT'],
+          'Stateless access/refresh token flows with HTTP-only cookies, HTTP interceptors, and protected API verification.',
+        projects: ['SkillTrack – Developer OS', 'Time Tracker', 'House of Plinko', 'WOR-NFT'],
       },
       {
         name: 'Authorization',
@@ -256,10 +256,10 @@ export const SKILL_CATEGORIES = [
       {
         name: 'RBAC',
         level: 'Core',
-        whereUsed: 'Osiz Technologies · Deerak Solutions',
+        whereUsed: 'Osiz Technologies · Deerak Solutions · SkillTrack',
         whatBuilt:
-          'Role-Based Access Control separating admin betting/ERP management panels from standard user routes.',
-        projects: ['House of Plinko', 'Enterprise ERP Modules'],
+          'Role-Based Access Control separating admin dashboards and ERP management panels from standard user routes.',
+        projects: ['SkillTrack – Developer OS', 'House of Plinko', 'Enterprise ERP Modules'],
       },
       {
         name: 'Protected Routes',
@@ -348,10 +348,10 @@ export const SKILL_CATEGORIES = [
       {
         name: 'Docker',
         level: 'Working Knowledge',
-        whereUsed: 'Containerized Dev & Deployment Workflows',
+        whereUsed: 'Containerized Dev & DevSecOps Workflows',
         whatBuilt:
-          'Containerizing Node.js/React apps and MongoDB services with Dockerfiles and Docker Compose for consistent environments.',
-        projects: [],
+          'Containerizing React/Node.js apps and MongoDB services with Dockerfiles, Docker Compose, and Trivy image vulnerability scanning in CI/CD.',
+        projects: ['SkillTrack – Developer OS'],
       },
       {
         name: 'AWS',
