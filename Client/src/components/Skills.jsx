@@ -64,6 +64,23 @@ export default function Skills() {
     }).filter(Boolean);
   }, [query, activeFilter, levelFilter]);
 
+  const activeSelection = useMemo(() => {
+    if (filteredCategories.length === 0) return null;
+
+    if (selected) {
+      const matchedCategory = filteredCategories.find((cat) => cat.id === selected.category.id);
+      const matchedSkill = matchedCategory?.visibleSkills.find(
+        (s) => s.name === selected.skill.name
+      );
+      if (matchedCategory && matchedSkill) {
+        return { category: matchedCategory, skill: matchedSkill };
+      }
+    }
+
+    const firstCategory = filteredCategories[0];
+    return { category: firstCategory, skill: firstCategory.visibleSkills[0] };
+  }, [filteredCategories, selected]);
+
   const totalMatchedSkills = filteredCategories.reduce(
     (sum, cat) => sum + cat.visibleSkills.length,
     0
@@ -154,23 +171,28 @@ export default function Skills() {
 
         {/* ── Interactive Skill Detail Inspector ── */}
         {selected && (
+        {activeSelection && (
           <aside className="skill-inspector" aria-live="polite" aria-label="Selected skill details">
             <div className="skill-inspector__head">
               <div className="skill-inspector__title-group">
                 <span className="skill-inspector__cat">
                   {selected.category.number} · {selected.category.title}
+                  {activeSelection.category.number} · {activeSelection.category.title}
                 </span>
                 <h3 className="skill-inspector__name">{selected.skill.name}</h3>
+                <h3 className="skill-inspector__name">{activeSelection.skill.name}</h3>
               </div>
 
               <span
                 className={`skill-badge ${
                   selected.skill.level === 'Core'
+                  activeSelection.skill.level === 'Core'
                     ? 'skill-badge--core'
                     : 'skill-badge--working'
                 }`}
               >
                 {selected.skill.level}
+                {activeSelection.skill.level}
               </span>
             </div>
 
@@ -178,18 +200,22 @@ export default function Skills() {
               <div className="skill-inspector__block">
                 <span className="skill-inspector__label">Where Used</span>
                 <p className="skill-inspector__val">{selected.skill.whereUsed}</p>
+                <p className="skill-inspector__val">{activeSelection.skill.whereUsed}</p>
               </div>
 
               <div className="skill-inspector__block skill-inspector__block--wide">
                 <span className="skill-inspector__label">What I Built &amp; Practical Usage</span>
                 <p className="skill-inspector__val">{selected.skill.whatBuilt}</p>
+                <p className="skill-inspector__val">{activeSelection.skill.whatBuilt}</p>
               </div>
 
               <div className="skill-inspector__block">
                 <span className="skill-inspector__label">Related Projects</span>
                 {selected.skill.projects.length > 0 ? (
+                {activeSelection.skill.projects.length > 0 ? (
                   <div className="skill-inspector__projects">
                     {selected.skill.projects.map((proj) => {
+                    {activeSelection.skill.projects.map((proj) => {
                       const customRoute = PROJECT_ROUTES[proj];
                       return (
                         <Link
@@ -248,6 +274,8 @@ export default function Skills() {
                       const isSelected =
                         selected?.skill.name === skill.name &&
                         selected?.category.id === cat.id;
+                        activeSelection?.skill.name === skill.name &&
+                        activeSelection?.category.id === cat.id;
 
                       return (
                         <button
