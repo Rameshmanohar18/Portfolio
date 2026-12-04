@@ -15,19 +15,36 @@ import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
 import CustomCursor from './components/CustomCursor';
 
-/* ── Page Loader ── */
-function PageLoader({ done }) {
+/* ── Welcome Intro Screen ── */
+function WelcomeSplash({ done, onSkip }) {
   return (
-    <div className={`page-loader ${done ? 'page-loader--done' : ''}`} aria-hidden="true">
-      <div className="page-loader__inner">
-        <div className="page-loader__logo">
-          Ramesh<span className="page-loader__dot">.</span>dev
-        </div>
-        <div className="page-loader__bar-wrap">
-          <div className="page-loader__bar" />
-        </div>
-        <p className="page-loader__label">Loading portfolio…</p>
+    <div
+      className={`welcome-splash ${done ? 'welcome-splash--done' : ''}`}
+      onClick={onSkip}
+      role="status"
+      aria-label="Welcome to my portfolio"
+    >
+      <div className="welcome-splash__glow" aria-hidden="true" />
+      <div className="welcome-splash__inner">
+        <span className="welcome-splash__word welcome-splash__word--top">WELCOME</span>
+        <span className="welcome-splash__mid">to my</span>
+        <span className="welcome-splash__word welcome-splash__word--bot">PORTFOLIO</span>
       </div>
+
+      <div className="welcome-splash__line-wrap" aria-hidden="true">
+        <div className="welcome-splash__line" />
+      </div>
+
+      <button
+        type="button"
+        className="welcome-splash__skip"
+        onClick={(e) => {
+          e.stopPropagation();
+          onSkip();
+        }}
+      >
+        Skip →
+      </button>
     </div>
   );
 }
@@ -58,12 +75,17 @@ export default function App() {
   const [loaderHidden, setLoaderHidden] = useState(false);
   const [resumeOpen, setResumeOpen]     = useState(false);
 
-  /* ── Loader ── */
+  /* ── Welcome Intro Screen Timing ── */
   useEffect(() => {
-    const t1 = setTimeout(() => setLoaderDone(true), 900);
-    const t2 = setTimeout(() => setLoaderHidden(true), 1450);
+    const t1 = setTimeout(() => setLoaderDone(true), 1750);
+    const t2 = setTimeout(() => setLoaderHidden(true), 2350);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, []);
+
+  const handleSkipWelcome = () => {
+    setLoaderDone(true);
+    setTimeout(() => setLoaderHidden(true), 450);
+  };
 
   /* ── Reset scroll on route navigation ── */
   useEffect(() => {
@@ -101,7 +123,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      {!loaderHidden && <PageLoader done={loaderDone} />}
+      {!loaderHidden && <WelcomeSplash done={loaderDone} onSkip={handleSkipWelcome} />}
 
       <div className="scroll-progress" style={{ width: `${scrollPct}%` }} />
       <div className="cursor-spotlight" />
